@@ -31,7 +31,7 @@ class Producer:
     def start(self):
         for record in self.data:
             print(f"Sending record to topic {self.topic}: {record}")
-            time.sleep(0.1)  # Optional: Add a delay to simulate real-time streaming
+            time.sleep(0.01)  # Optional: Add a delay to simulate real-time streaming
             self.producer.send(self.topic, json.dumps(record).encode('utf-8'))          
             self.producer.flush()  # Ensure all messages are sent before exiting
 
